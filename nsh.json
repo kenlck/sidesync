@@ -1,0 +1,13 @@
+{
+  "name": "SideSync",
+  "id": "com.example.sidesync",
+  "version": "1.0.0",
+  "build": 1,
+  "dependencies": {
+    "sidesync-native": {
+      "path": "ext/sidesync-native"
+    },
+    "nsh-icon": "^0.2.4",
+    "nsh-icon-tabler": "^0.2.4"
+  }
+}

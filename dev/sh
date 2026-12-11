@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs a command in the Linux dev container, with this project at /work and the host's X display.
+cd "$(dirname "$0")/.." || exit 1
+mkdir -p "$HOME/.cache/sidesync-dev/nsh-builds" "$HOME/.cache/sidesync-dev/cargo-registry" \
+  "$HOME/.cache/sidesync-dev/nshms"
+exec docker run --rm ${DOCKER_FLAGS:--i} --name "${NAME:-sidesync-dev-$$}" \
+  -e DISPLAY="${DISPLAY:-:0}" -e GDK_BACKEND=x11 -e LIBGL_ALWAYS_SOFTWARE=1 -e GSK_RENDERER="${GSK_RENDERER:-cairo}" \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v "$PWD":/work \
+  -v "$HOME/.cache/sidesync-dev/nsh-builds":/home/ubuntu/.nsh/builds \
+  -v "$HOME/.cache/sidesync-dev/nshms":/home/ubuntu/.nsh/nshms \
+  -v "$HOME/.cache/sidesync-dev/cargo-registry":/home/ubuntu/.cargo/registry \
+  sidesync-dev "$@"

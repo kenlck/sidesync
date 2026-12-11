@@ -1,0 +1,20 @@
+#!/bin/sh
+# Makes two folders that differ in every way SideSync shows, in .demo/ (ignored by Git).
+cd "$(dirname "$0")/.." || exit 1
+rm -rf .demo && mkdir -p .demo/left/docs/drafts .demo/left/src .demo/left/photos .demo/right/docs .demo/right/src .demo/right/archive
+put() { mkdir -p "$(dirname "$1")"; printf '%s' "$2" > "$1"; touch -d "$3" "$1"; }
+for side in left right; do
+  put .demo/$side/README.md "# Project" "2026-01-10 09:00"
+  put .demo/$side/src/main.rs "fn main() {}" "2026-02-01 12:00"
+done
+put .demo/left/docs/notes.md "newer notes on the left" "2026-03-05 10:00"
+put .demo/right/docs/notes.md "old notes" "2026-01-05 10:00"
+put .demo/left/docs/plan.md "plan" "2026-01-05 10:00"
+put .demo/right/docs/plan.md "a newer plan on the right" "2026-04-01 18:30"
+put .demo/left/docs/drafts/idea.txt "an idea" "2026-03-01 08:00"
+put .demo/left/src/lib.rs "pub fn left() {}" "2026-02-10 12:00"
+put .demo/right/src/lib.rs "pub fn right_side() {}" "2026-02-10 12:00"
+put .demo/left/photos/beach.jpg "$(head -c 300000 /dev/urandom | base64)" "2025-08-14 16:20"
+put .demo/right/archive/2024.zip "$(head -c 90000 /dev/urandom | base64)" "2024-12-31 23:00"
+put .demo/right/todo.txt "only on the right" "2026-02-20 09:15"
+echo "$PWD/.demo/left"; echo "$PWD/.demo/right"
